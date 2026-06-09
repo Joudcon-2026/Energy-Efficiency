@@ -3,16 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Joudcon Flipbook</title>
-    
-    <!-- Apple/iOS Web App Meta Tags (Hides Safari Completely) -->
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="Aramco Awards">
-
-    <!-- Android / Generic Web App Meta Tags -->
-    <meta name="mobile-web-app-capable" content="yes">
-
+    <title>Aramco Energy Efficiency Awards 2025</title>
     <style>
         html, body {
             margin: 0;
@@ -20,8 +11,72 @@
             width: 100%;
             height: 100%;
             overflow: hidden;
-            background-color: #1a1a1a;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #111111;
         }
+
+        /* Splash Screen Overlay */
+        #splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, #222222 0%, #0a0a0a 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease-out, visibility 0.5s;
+            text-align: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .title {
+            color: #ffffff;
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            color: #aaaaaa;
+            font-size: 14px;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .launch-btn {
+            background-color: #008751; /* Aramco-inspired Green */
+            color: white;
+            border: none;
+            padding: 16px 40px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 135, 81, 0.4);
+            transition: transform 0.2s, background-color 0.2s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .launch-btn:active {
+            transform: scale(0.96);
+            background-color: #006e41;
+        }
+
+        /* Booklet Container */
+        #booklet-container {
+            width: 100%;
+            height: 100%;
+            display: none;
+        }
+
         iframe {
             width: 100%;
             height: 100%;
@@ -32,7 +87,42 @@
 </head>
 <body>
 
-    <iframe src="https://heyzine.com/flip-book/bbc842b1cc.html" allowfullscreen="true" scrolling="no"></iframe>
+    <div id="splash-screen">
+        <div class="title">ENERGY EFFICIENCY AWARDS</div>
+        <div class="subtitle">2025 Booklet Preview</div>
+        <button class="launch-btn" onclick="launchFullscreen()">Open Booklet</button>
+    </div>
 
+    <div id="booklet-container">
+        <iframe id="flipbook" src="https://heyzine.com/flip-book/bbc842b1cc.html" allowfullscreen="true" scrolling="no"></iframe>
+    </div>
+
+    <script>
+        function launchFullscreen() {
+            const docElm = document.documentElement;
+            const splash = document.getElementById('splash-screen');
+            const container = document.getElementById('booklet-container');
+
+            // Request True Native Fullscreen Mode across all mobile engines
+            if (docElm.requestFullscreen) {
+                docElm.requestFullscreen();
+            } else if (docElm.mozRequestFullScreen) { /* Firefox */
+                docElm.mozRequestFullScreen();
+            } else if (docElm.webkitRequestFullscreen) { /* Chrome, Safari and Opera */
+                docElm.webkitRequestFullscreen();
+            } else if (docElm.msRequestFullscreen) { /* IE/Edge */
+                docElm.msRequestFullscreen();
+            }
+
+            // Reveal the booklet frame
+            container.style.display = "block";
+
+            // Smoothly fade out the splash screen
+            splash.style.opacity = "0";
+            setTimeout(() => {
+                splash.style.visibility = "hidden";
+            }, 500);
+        }
+    </script>
 </body>
 </html>
